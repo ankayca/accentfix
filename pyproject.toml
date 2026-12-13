@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "accentfix"
+version = "0.2.0"
+description = "Restore the accents of text typed on an English keyboard, with a global hotkey (Turkish first, more languages to come)"
+readme = "README.md"
+requires-python = ">=3.8"
+license = { text = "MIT (code); Turkish pattern table public domain" }
+dependencies = []
+
+[project.optional-dependencies]
+test = ["pytest>=7"]
+
+[project.scripts]
+accentfix = "accentfix.cli:main"
+trfix = "accentfix.cli:main_tr"
+
+[tool.setuptools.packages.find]
+include = ["accentfix*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

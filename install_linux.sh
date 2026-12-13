@@ -11,7 +11,7 @@ here="$(cd "$(dirname "$0")" && pwd)"
 data_dir="${XDG_DATA_HOME:-$HOME/.local/share}/accentfix"
 venv="$data_dir/venv"
 bin_dir="$HOME/.local/bin"
-hotkey_gnome="<Control><Alt>t"
+hotkey_gnome="<Control><Alt>a"
 
 bold() { printf '\033[1m%s\033[0m\n' "$*"; }
 ok()   { printf '  [ok] %s\n' "$*"; }
@@ -124,17 +124,13 @@ cmd="$bin_dir/accentfix-selection"
 cat <<EOF
   Command to bind: $cmd
 
-  NOTE: Ctrl+Alt+T opens a terminal by default on GNOME/Ubuntu and KDE.
-  Free it first, or pick another key (e.g. Ctrl+Alt+Y).
-
   GNOME (Settings app):
     1. Settings -> Keyboard -> Keyboard Shortcuts -> View and Customize Shortcuts
-    2. Launchers -> Launch Terminal -> set it to something else (or Backspace to disable)
-    3. Custom Shortcuts -> "+" (Add Shortcut)
+    2. Custom Shortcuts -> "+" (Add Shortcut)
          Name:     accentfix
          Command:  $cmd
-         Shortcut: press Ctrl+Alt+T
-    4. Click Add.
+         Shortcut: press Ctrl+Alt+A
+    3. Click Add.
 
 EOF
 
@@ -154,7 +150,6 @@ PY
 )"
     cat <<EOF
   GNOME (same thing from a terminal; keeps your other custom shortcuts):
-    gsettings set org.gnome.settings-daemon.plugins.media-keys terminal "[]"
     gsettings set org.gnome.settings-daemon.plugins.media-keys custom-keybindings "$new_list"
     gsettings set org.gnome.settings-daemon.plugins.media-keys.custom-keybinding:$base/accentfix/ name 'accentfix'
     gsettings set org.gnome.settings-daemon.plugins.media-keys.custom-keybinding:$base/accentfix/ command '$cmd'
@@ -166,22 +161,18 @@ fi
 cat <<EOF
   KDE Plasma 6:
     1. System Settings -> Keyboard -> Shortcuts
-    2. Find Konsole (or "Launch Konsole") and change/remove its Ctrl+Alt+T
-    3. "Add New" -> "Command or Script..."
+    2. "Add New" -> "Command or Script..."
          Command: $cmd
-    4. Select the new entry, click "Add custom shortcut", press Ctrl+Alt+T, Apply.
+    3. Select the new entry, click "Add custom shortcut", press Ctrl+Alt+A, Apply.
 
-  KDE Plasma 5 (two commands; the first frees Konsole's Ctrl+Alt+T):
-    gdbus call --session --dest org.kde.kglobalaccel --object-path /kglobalaccel \\
-      --method org.kde.KGlobalAccel.setForeignShortcut \\
-      "['org.kde.konsole.desktop','_launch','Konsole','Konsole']" "@ai []"
-    qdbus org.kde.kded5 /modules/khotkeys register_menuentry_shortcut accentfix.desktop "Ctrl+Alt+T"
+  KDE Plasma 5 (one command, through KDE's Custom Shortcuts service):
+    qdbus org.kde.kded5 /modules/khotkeys register_menuentry_shortcut accentfix.desktop "Ctrl+Alt+A"
 
   KDE Plasma 5 (by hand):
     1. System Settings -> Shortcuts -> Custom Shortcuts
     2. Edit -> New -> Global Shortcut -> Command/URL, name it accentfix
-    3. Trigger tab: press Ctrl+Alt+T.  Action tab: Command/URL = $cmd
-    4. Apply. (Free Ctrl+Alt+T under Shortcuts -> Konsole first.)
+    3. Trigger tab: press Ctrl+Alt+A.  Action tab: Command/URL = $cmd
+    4. Apply.
 
   Then select some text, e.g. "cocuk gunes isigi", and press the shortcut.
   Problems are logged to ${XDG_CACHE_HOME:-$HOME/.cache}/accentfix.log

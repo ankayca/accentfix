@@ -7,7 +7,7 @@ tr:  cocuk gunes isigi   ->  çocuk güneş ışığı
 tr:  ISTANBUL'a gittim   ->  İSTANBUL'a gittim
 ```
 
-Select the text and press **Ctrl+Alt+T**. accentfix copies the selection,
+Select the text and press **Ctrl+Alt+A** (A for accent). accentfix copies the selection,
 restores the accents, pastes the result over the selection and puts your old
 clipboard back. With nothing selected it does nothing.
 
@@ -104,17 +104,13 @@ Then bind `~/.local/bin/accentfix-selection` to a shortcut:
 
 - **GNOME:** Settings → Keyboard → View and Customize Shortcuts → Custom
   Shortcuts → **+**. Set Command to `~/.local/bin/accentfix-selection` (the full
-  path) and Shortcut to Ctrl+Alt+T. The installer also prints the equivalent
+  path) and Shortcut to Ctrl+Alt+A. The installer also prints the equivalent
   `gsettings` commands, which keep your other custom shortcuts.
 - **KDE Plasma 6:** System Settings → Keyboard → Shortcuts → Add New →
-  Command or Script, then give it Ctrl+Alt+T.
-- **KDE Plasma 5:** the installer prints two commands that free Konsole's
-  Ctrl+Alt+T and bind accentfix through KDE's Custom Shortcuts service. By
-  hand: System Settings → Shortcuts → Custom Shortcuts → Edit → New → Global
+  Command or Script, then give it Ctrl+Alt+A.
+- **KDE Plasma 5:** the installer prints a one-line command that binds
+  accentfix through KDE's Custom Shortcuts service. By hand: System Settings → Shortcuts → Custom Shortcuts → Edit → New → Global
   Shortcut → Command/URL.
-
-**Ctrl+Alt+T opens a terminal by default on GNOME/Ubuntu and KDE.** Free it
-first (GNOME: Launchers → Launch Terminal; KDE: Konsole), or pick another key.
 
 Errors show up as a desktop notification and in `~/.cache/accentfix.log`.
 
@@ -189,9 +185,9 @@ pip install pytest && python -m pytest
   `accentfix-marker-…` entry. accentfix puts that marker on the clipboard before
   Ctrl+C to detect "nothing selected", because Klipper refills an emptied
   clipboard.
-- **Ctrl+Alt is AltGr** on many European layouts. On the Turkish Q layout,
-  AltGr+T types ₺, so Ctrl+Alt+T clashes with that if you also use a Turkish
-  layout.
+- **Ctrl+Alt is AltGr on Windows.** Layouts that type a letter with AltGr+A
+  (Polish types ą that way) lose that letter while accentfix runs. Pick
+  another hotkey if you use such a layout.
 - The algorithm decides letter by letter from at most 10 letters of context.
   It cannot settle real ambiguities (*basım*/*başım*, *sac*/*saç*) from
   meaning. A word that is correct English (`sac`, `cocktail`) can be

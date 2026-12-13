@@ -9,7 +9,7 @@
   Needs Python 3.8+ and AutoHotkey v2.
 
 .PARAMETER Hotkey
-  AutoHotkey hotkey, default ^!t (Ctrl+Alt+T). ^ Ctrl, ! Alt, + Shift, # Win.
+  AutoHotkey hotkey, default ^!a (Ctrl+Alt+A). ^ Ctrl, ! Alt, + Shift, # Win.
 
 .PARAMETER Lang
   Language code, default tr. See: python -m accentfix --list-languages
@@ -22,7 +22,7 @@
   powershell -ExecutionPolicy Bypass -File .\install_windows.ps1 -Hotkey "^!y"
 #>
 param(
-    [string]$Hotkey = "^!t",
+    [string]$Hotkey = "^!a",
     [string]$Lang = "tr",
     [switch]$InstallAutoHotkey
 )

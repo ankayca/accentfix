@@ -1,7 +1,7 @@
 #Requires AutoHotkey v2.0
 #SingleInstance Force
 
-; accentfix: select text, press the hotkey (default Ctrl+Alt+T), and the selection is
+; accentfix: select text, press the hotkey (default Ctrl+Alt+A), and the selection is
 ; replaced with its accented version (Turkish: "cocuk gunes" -> "çocuk güneş").
 ;
 ; AutoHotkey does the hotkey and all clipboard work; Python is only called to
@@ -9,7 +9,7 @@
 ;
 ; Settings: %APPDATA%\accentfix\accentfix.ini (written by install_windows.ps1)
 ;   [accentfix]
-;   Hotkey=^!t            ; AHK hotkey syntax: ^ Ctrl, ! Alt, + Shift, # Win
+;   Hotkey=^!a            ; AHK hotkey syntax: ^ Ctrl, ! Alt, + Shift, # Win
 ;   Lang=tr               ; language code (accentfix --list-languages)
 ;   Python=C:\...\python.exe
 ;   CopyTimeout=0.6       ; seconds to wait for Ctrl+C to fill the clipboard
@@ -17,7 +17,7 @@
 ; After editing it, right-click the tray icon and choose Reload Script.
 
 global ConfigFile  := A_AppData "\accentfix\accentfix.ini"
-global HotkeySpec  := IniRead(ConfigFile, "accentfix", "Hotkey", "^!t")
+global HotkeySpec  := IniRead(ConfigFile, "accentfix", "Hotkey", "^!a")
 global PythonExe   := IniRead(ConfigFile, "accentfix", "Python", "python.exe")
 global Lang        := IniRead(ConfigFile, "accentfix", "Lang", "tr")
 global CopyTimeout := Number(IniRead(ConfigFile, "accentfix", "CopyTimeout", "0.6"))
